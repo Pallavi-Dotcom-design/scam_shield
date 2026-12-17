@@ -335,6 +335,74 @@ function scanMessage() {
     } else {
         alert("✅ SAFE: Is message mein koi aam scam pattern nahi mila. Phir bhi anjaan links se savdhaan rahein.");
     }
+    // --- 2. साइबर सेफ्टी क्विज़ का कोड ---
+const quizQuestions = [
+    {
+        q: "1. Agar koi bank adhikari bankar phone par aapka OTP maange, toh kya karna chahiye?",
+        options: ["Turant OTP bata dein", "Call kaat dein aur kabhi OTP share na karein", "SMS forward kar dein"],
+        ans: 1
+    },
+    {
+        q: "2. WhatsApp par 'KBC Lottery Jeetne' ka message aaye toh yeh kya hai?",
+        options: ["Asli inaam", "Bank offer", "Online Scam (Dhokhadhadi)"],
+        ans: 2
+    },
+    {
+        q: "3. Anjaan number se aayi '.apk' file install karne se kya ho sakta hai?",
+        options: ["Phone hack aur bank data chori ho sakta hai", "Phone fast ho jata hai", "Free internet milta hai"],
+        ans: 0
+    }
+];
+
+let currentQ = 0;
+let score = 0;
+
+function loadQuiz() {
+    const qText = document.getElementById("question-text");
+    const optContainer = document.getElementById("options-container");
+    const feedback = document.getElementById("quiz-feedback");
+    const nextBtn = document.getElementById("next-btn");
+
+    if (!qText || !optContainer) return;
+
+    feedback.innerText = "";
+    nextBtn.style.display = "none";
+    optContainer.innerHTML = "";
+
+    if (currentQ < quizQuestions.length) {
+        let item = quizQuestions[currentQ];
+        qText.innerText = item.q;
+        item.options.forEach((opt, index) => {
+            let btn = document.createElement("button");
+            btn.innerText = opt;
+            btn.style.cssText = "display:block; width:100%; margin:8px 0; padding:10px; background:#1e293b; color:white; border:1px solid #38bdf8; border-radius:8px; cursor:pointer; text-align:left;";
+            btn.onclick = () => checkAnswer(index);
+            optContainer.appendChild(btn);
+        });
+    } else {
+        qText.innerText = `🎉 Quiz Poora Hua! Aapka Score: ${score} / ${quizQuestions.length}`;
+        nextBtn.innerText = "Dobara Khelein";
+        nextBtn.style.display = "inline-block";
+        nextBtn.onclick = () => { currentQ = 0; score = 0; loadQuiz(); };
+    }
+}
+
+function checkAnswer(selected) {
+    const feedback = document.getElementById("quiz-feedback");
+    const nextBtn = document.getElementById("next-btn");
+    if (selected === quizQuestions[currentQ].ans) {
+        feedback.innerText = "✅ Bilkul Sahi Jawab!";
+        feedback.style.color = "#4ade80";
+        score++;
+    } else {
+        feedback.innerText = "❌ Galat Jawab! Savdhaan rahein.";
+        feedback.style.color = "#f87171";
+    }
+    nextBtn.style.display = "inline-block";
+    nextBtn.onclick = () => { currentQ++; loadQuiz(); };
+}
+
+loadQuiz();
 }
 </script>
 </body>
