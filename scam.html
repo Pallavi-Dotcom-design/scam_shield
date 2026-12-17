@@ -315,5 +315,27 @@
     </footer>
 
     <!-- इंटरैक्टिव जावास्क्रिप्ट लॉजिक -->
-    <script>
-        // --- 1. स्कैम चेकर टूल का कोड ---
+   <script>
+function scanMessage() {
+    let inputEl = document.querySelector("textarea, input");
+    let text = inputEl ? inputEl.value.trim() : "";
+
+    if (text === "") {
+        alert("⚠️ Kripya pehle koi message ya link paste karein!");
+        return;
+    }
+
+    let lowerText = text.toLowerCase();
+    let scamKeywords = ["lottery", "won", "otp", "bank", "kyc", "bit.ly", "claim", "prize", "blocked", "urgent", "account", "link", "free", "rupees", "₹", "kbc"];
+    
+    let foundKeywords = scamKeywords.filter(word => lowerText.includes(word));
+
+    if (foundKeywords.length > 0) {
+        alert("🚨 HIGH RISK (SCAM ALERT)!\n\nIs message mein sandigdh shabd mile hain: " + foundKeywords.join(", ") + "\n\nKripya kisi link par click na karein aur OTP share na karein.");
+    } else {
+        alert("✅ SAFE: Is message mein koi aam scam pattern nahi mila. Phir bhi anjaan links se savdhaan rahein.");
+    }
+}
+</script>
+</body>
+</html>
